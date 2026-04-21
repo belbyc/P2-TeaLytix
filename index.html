@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeaLytix</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="top-row">
+            <h1><img src="img/TeaLytix.png" alt="TeaLytix" class="logo-image">TeaLytix</h1>
+            <div class="file-input-wrapper">
+                <label for="jsonFile" class="file-input-label">Upload JSON Data</label>
+                <input type="file" id="jsonFile" accept=".json">
+                <div class="file-name" id="fileName"></div>
+            </div>
+        </div>
+            <div class="page-subtitle">See what changed, when you were most active, and what topics you discussed most.</div>
+
+        <!-- Onboarding Section -->
+        <div id="onboardingSection" class="onboarding-section">
+            <h2 class="onboarding-title">How to Retrieve Data from ChatGPT!</h2>
+            <div class="onboarding-left">
+                <div>
+                    <div class="step-indicator">
+                        <span class="step-number" id="stepCounter">1/7</span>
+                        <span class="step-name" id="stepName">Getting Your File</span>
+                    </div>
+                    <p class="step-description" id="stepDescription">Start by exporting your ChatGPT conversations as a JSON file. This guide will walk you through all the steps needed to get your data into the dashboard.</p>
+                </div>
+            </div>
+            <div class="onboarding-carousel">
+                <div class="carousel-image-container">
+                    <img id="carouselImage" src="img/1.png" alt="Step 1">
+                </div>
+                <div class="carousel-controls">
+                    <button id="prevBtn" class="carousel-button">←</button>
+                    <div class="carousel-dots" id="dotsContainer"></div>
+                    <button id="nextBtn" class="carousel-button">→</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="error"></div>
+        <div id="loading" class="loading" style="display:none;">Loading and analyzing your data...</div>
+
+        <div id="content" style="display:none;">
+                <div class="controls-label">View usage by timeframe</div>
+            <div class="controls" id="controls">
+                <!-- Buttons generated dynamically after data loads -->
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Usage Profile</div>
+                <div class="chart-subtitle" id="radarSub">Normalized 0–10 profile of usage style in the selected timeframe.</div>
+                <div class="radar-layout">
+                    <div class="radar-visual">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div id="radarLegend"></div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Conversations</div>
+                    <div class="stat-value" id="totalConversations">-</div>
+                        <div class="stat-helper" id="conversationsHelper">Threads started in this view.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Messages</div>
+                    <div class="stat-value" id="totalMessages">-</div>
+                        <div class="stat-helper" id="messagesHelper">All user + assistant messages.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Average Messages <span id="avgLabel">Per Day</span></div>
+                    <div class="stat-value" id="avgMessages">-</div>
+                        <div class="stat-helper" id="avgHelper">Average over active date range.</div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-container">
+                    <div class="chart-title">Usage Categories</div>
+                    <div class="chart-subtitle" id="categorySub">Conversation themes by share of conversations.</div>
+                    <div style="max-width: 400px; margin: 0 auto;">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">Top 7 Keywords</div>
+                    <div class="chart-subtitle" id="wordSub">Words that appear across the most conversations in this view.</div>
+                    <canvas id="wordChart"></canvas>
+                </div>
+                <div class="longest-conversation-block">
+                    <div class="longest-conv-title">Longest Conversation <span class="longest-conv-title-text" id="longestTitle">—</span></div>
+                    <div class="longest-conv-item">
+                        <span class="longest-conv-label">Messages:</span>
+                        <span class="longest-conv-value" id="longestMessages">—</span>
+                    </div>
+                    <div class="longest-conv-item">
+                        <span class="longest-conv-label">Date Started:</span>
+                        <span class="longest-conv-value" id="longestDate">—</span>
+                    </div>
+                    <div class="longest-conv-item">
+                        <span class="longest-conv-label">Time:</span>
+                        <span class="longest-conv-value" id="longestTime">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header-row">
+                    <div class="chart-title">Usage Trend Graph</div>
+                    <select id="graphSelector" class="chart-select" aria-label="Select usage graph">
+                        <option value="timeSeries" selected>Messages Over Time</option>
+                        <option value="distribution">Message Monthly Distribution</option>
+                    </select>
+                </div>
+                <div id="timeSeriesPanel" class="swappable-panel active">
+                    <div class="chart-subtitle" id="timeSeriesSub">Trend line by month (overall) or by day (single year).</div>
+                    <canvas id="timeSeriesChart"></canvas>
+                </div>
+                <div id="distributionPanel" class="swappable-panel">
+                    <div class="chart-subtitle" id="distributionSub">Breakdown of total messages by year or month.</div>
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
